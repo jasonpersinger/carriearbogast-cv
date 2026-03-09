@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrie Arbogast Resume</title>
+  <link rel="canonical" href="https://carriearbogast.cv">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:       #1a2744;
+      --navy-mid:   #243459;
+      --gold:       #c8a94a;
+      --gold-muted: rgba(200, 169, 74, 0.35);
+      --white:      #ffffff;
+      --off-white:  #f9f8f5;
+      --text:       #1c1c1c;
+      --text-muted: #555555;
+      --sidebar-w:  31%;
+    }
+
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: linear-gradient(to right, var(--navy) var(--sidebar-w), var(--off-white) var(--sidebar-w));
+      color: var(--text);
+      font-size: 9pt;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      display: flex;
+      margin: 0 auto;
+    }
+
+    /* ─── SIDEBAR ─────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--navy);
+      color: var(--white);
+      padding: 2.2rem 1.4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .name-block h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .name-block .role-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 6.2pt;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-top: 0.55rem;
+    }
+
+    /* contact */
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding-top: 0.2rem;
+      border-top: 1px solid var(--gold-muted);
+    }
+
+    .contact-item {
+      font-size: 7.8pt;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.45;
+    }
+
+    /* sidebar sections */
+    .sidebar-section {}
+
+    .sidebar-section h3 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 6pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--gold-muted);
+    }
+
+    /* skill pills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.22rem;
+    }
+
+    .skill-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      color: rgba(255,255,255,0.85);
+      font-size: 7pt;
+      padding: 0.18rem 0.45rem;
+      border-radius: 2px;
+      line-height: 1.4;
+    }
+
+    /* tech skills list */
+    .tech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tech-item {
+      font-size: 7.8pt;
+      color: rgba(255,255,255,0.75);
+      padding: 0.25rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      line-height: 1.3;
+    }
+
+    .tech-item:first-child {
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* education */
+    .edu-entry + .edu-entry { margin-top: 0.75rem; }
+
+    .edu-degree {
+      font-size: 8pt;
+      color: var(--white);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .edu-school {
+      font-size: 7.2pt;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.1rem;
+    }
+
+    /* ─── MAIN CONTENT ────────────────────────── */
+    .main {
+      flex: 1;
+      padding: 2.2rem 1.9rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      background: var(--off-white);
+    }
+
+    /* summary */
+    .summary {
+      border-left: 3px solid var(--gold);
+      padding: 0.5rem 0 0.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 8.6pt;
+      line-height: 1.68;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* section */
+    .section {}
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 13pt;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(to right, var(--navy), transparent);
+      opacity: 0.2;
+    }
+
+    /* job entries */
+    .job { margin-bottom: 1.05rem; page-break-inside: avoid; }
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .job-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .job-title {
+      font-weight: 600;
+      font-size: 9.2pt;
+      color: var(--text);
+    }
+
+    .job-company {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8pt;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .job-dates {
+      font-size: 7.5pt;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-style: italic;
+      flex-shrink: 0;
+    }
+
+    .job-location {
+      font-size: 7.2pt;
+      color: var(--text-muted);
+      margin-top: 0.08rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* bullet points */
+    ul.bullets {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    ul.bullets li {
+      font-size: 8.3pt;
+      color: #3a3a3a;
+      line-height: 1.52;
+      list-style: none;
+      position: relative;
+      padding-left: 0.85rem;
+    }
+
+    ul.bullets li::before {
+      content: '▸';
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 6.5pt;
+    }
+
+    /* divider between jobs */
+    .job-divider {
+      height: 1px;
+      background: rgba(0,0,0,0.07);
+      margin: 0.85rem 0 0.85rem 0;
+    }
+
+    .download-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--gold-muted);
+      border-radius: 2px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      transition: background 0.15s, color 0.15s;
+      z-index: 100;
+    }
+
+    .download-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { width: 100%; }
+      .download-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="download-btn" href="ArbogastCarrieResume.pdf" download>Download PDF</a>
+<div class="page">
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="sidebar">
+
+    <div class="name-block">
+      <h1>Carrie<br>Arbogast</h1>
+      <div class="role-tag">Fraud Investigations Specialist</div>
+    </div>
+
+    <div class="contact-block">
+      <div class="contact-item">Roanoke, Virginia</div>
+      <div class="contact-item">(971) 420-3896</div>
+      <div class="contact-item">carriearbogast03@gmail.com</div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Core Competencies</h3>
+      <div class="skills-grid">
+        <span class="skill-pill">Elder Exploitation</span>
+        <span class="skill-pill">AML Investigations</span>
+        <span class="skill-pill">SAR / FinCEN Reporting</span>
+        <span class="skill-pill">Identity Theft</span>
+        <span class="skill-pill">Wire &amp; Check Fraud</span>
+        <span class="skill-pill">P2P / Zelle Fraud</span>
+        <span class="skill-pill">Romance &amp; Pig Butchering Scams</span>
+        <span class="skill-pill">BSA / AML Regulations</span>
+        <span class="skill-pill">Law Enforcement Liaison</span>
+        <span class="skill-pill">Cross-Agency Coordination</span>
+        <span class="skill-pill">SQL &amp; Data Analysis</span>
+        <span class="skill-pill">Training &amp; Mentoring</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Education</h3>
+      <div class="edu-entry">
+        <div class="edu-degree">B.S. Mass Communications</div>
+        <div class="edu-school">Virginia Commonwealth University &middot; 2012</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main class="main">
+
+    <!-- Summary -->
+    <div class="summary">
+      Fraud investigations specialist with 10+ years of experience detecting and preventing financial crimes, including elder exploitation, money laundering, and complex fraud schemes. Proven expertise in cross-agency collaboration, suspicious activity reporting, and training teams on emerging fraud trends.
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Professional Experience</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <!-- EVAFE Investigator, U.S. Bank -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-line">
+            <span class="job-title">EVAFE Investigator</span>
+            <span class="job-company">· U.S. Bank</span>
+          </div>
+          <div class="job-dates">Nov 2024 – Present</div>
+        </div>
+        <div class="job-location">Austin, TX &nbsp;&middot;&nbsp; Special Investigations Unit</div>
+        <ul class="bullets">
+          <li>Investigate complex, high-profile cases of elder and vulnerable adult financial exploitation as member of new Special Investigations Unit</li>
+          <li>Collaborate with law enforcement agencies, Adult Protective Services (APS), and legal sector to address threats preemptively</li>
+          <li>Analyze multiple fraud types including romance scams, pig butchering, mass marketing fraud, ACH, wire, P2P (Zelle), and check fraud</li>
+          <li>Provide real-time fraud trend analysis to leadership, driving procedural improvements to mitigate emerging risks</li>
+        </ul>
+      </div>
+      <div class="job-divider"></div>
+
+      <!-- Technology Fraud Investigator, U.S. Bank -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-line">
+            <span class="job-title">Technology Fraud Investigator</span>
+            <span class="job-company">· U.S. Bank</span>
+          </div>
+          <div class="job-dates">Jan 2017 – Nov 2024</div>
+        </div>
+        <div class="job-location">Portland, OR &nbsp;&middot;&nbsp; Officer</div>
+        <ul class="bullets">
+          <li>Conducted investigations from alerted activity, reviewing financial accounts and online banking patterns</li>
+          <li>Compiled Suspicious Activity Reports (SARs) in accordance with FinCEN guidance and served as law enforcement liaison</li>
+          <li>Developed procedures and training materials for fraud and money laundering typologies</li>
+          <li>Utilized SQL for data research and comprehensive transaction analysis</li>
+          <li>Trained and mentored new hires on customer interactions, fraud trends, abuse patterns, and suspicious activity recognition</li>
+        </ul>
+      </div>
+      <div class="job-divider"></div>
+
+      <!-- AML Investigator II, Capital One -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-line">
+            <span class="job-title">AML Investigator II</span>
+            <span class="job-company">· Capital One</span>
+          </div>
+          <div class="job-dates">Feb 2015 – Jan 2017</div>
+        </div>
+        <div class="job-location">Richmond, VA</div>
+        <ul class="bullets">
+          <li>Filed SARs with FinCEN and escalated fraud alerts for investigation</li>
+          <li>Led daily team meetings on fraud trends, case statistics, and aged investigations</li>
+          <li>Specialized in organized "ring" fraud and managed department-wide ring tracker</li>
+          <li>Trained temporary staff and new hires on AML procedures</li>
+        </ul>
+      </div>
+      <div class="job-divider"></div>
+
+      <!-- Fraud Recovery Specialist, Capital One -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-line">
+            <span class="job-title">Fraud Recovery Specialist</span>
+            <span class="job-company">· Capital One</span>
+          </div>
+          <div class="job-dates">Oct 2013 – Feb 2015</div>
+        </div>
+        <div class="job-location">Richmond, VA</div>
+        <ul class="bullets">
+          <li>Investigated high-end credit card fraud and identity theft claims for high-balance customers</li>
+          <li>Coordinated with law enforcement to provide evidence and verify police reports</li>
+          <li>Conducted merchant interviews and reviewed transaction receipts to determine fraud patterns</li>
+          <li>Liquidated and recovered fraudulent funds</li>
+        </ul>
+      </div>
+      <div class="job-divider"></div>
+
+      <!-- Public Relations Manager, Nicholas Betts for Congress -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title-line">
+            <span class="job-title">Public Relations Manager</span>
+            <span class="job-company">· Nicholas Betts for Congress</span>
+          </div>
+          <div class="job-dates">Mar 2020 – Nov 2020</div>
+        </div>
+        <div class="job-location">Lexington, VA</div>
+        <ul class="bullets">
+          <li>Planned and implemented media strategies, scheduled targeted ad campaigns via local TV and radio</li>
+          <li>Managed social media accounts and co-wrote press releases and public responses</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+</body>
+</html>
